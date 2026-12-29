@@ -40,8 +40,9 @@
   </section>
 
   <button class="microfono" id="microfono"><i id="icono-mic"></i><span>Contar lo que hice</span></button>
-  <p class="aviso" id="aviso" role="status">Datos de ejemplo</p>
 </main>
+
+<div class="aviso" id="aviso" role="status" hidden><span id="aviso-texto"></span><button id="deshacer">Deshacer</button></div>
 
 <dialog id="energia" aria-labelledby="pregunta">
   <form method="dialog" class="panel">
@@ -60,6 +61,15 @@
     <button class="boton" id="usar-voz" hidden>Probar la voz de nuevo</button>
     <button class="boton plano" id="cancelar">Cancelar</button>
     <p id="detalle"></p>
+  </div>
+</dialog>
+
+<dialog id="revisar" aria-labelledby="titulo-revisar">
+  <div class="panel">
+    <h2 id="titulo-revisar">Esto entendí</h2>
+    <ul id="actividades"></ul>
+    <button class="boton rojo" id="guardar"></button>
+    <button class="boton plano" id="descartar">Descartar todo</button>
   </div>
 </dialog>
 

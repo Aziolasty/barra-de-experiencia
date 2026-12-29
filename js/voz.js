@@ -19,6 +19,7 @@ function anotar(evento) {
 function estado(texto, { ofrecerTeclado = false } = {}) {
   $("estado-voz").textContent = texto;
   $("usar-teclado").classList.toggle("destacado", ofrecerTeclado);
+  $("detalle").hidden = !ofrecerTeclado; // detalle técnico, solo si la voz falla
 }
 
 function escuchar() {

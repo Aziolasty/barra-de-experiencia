@@ -72,7 +72,10 @@ header { display: grid; grid-template-columns: 80px 1fr; gap: 14px; align-items:
 }
 .microfono i { width: 48px; }
 .microfono:active { box-shadow: inset 0 6px #7a2218, 0 -4px #0b0907, 0 4px #0b0907, 4px 0 #0b0907, -4px 0 #0b0907; padding-top: 6px; }
-.aviso { text-align: center; color: var(--suave); }
+.aviso { position: fixed; left: 14px; right: 14px; bottom: calc(92px + env(safe-area-inset-bottom)); max-width: 452px; margin: auto;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 4px 4px 4px 16px;
+  background: var(--oro); color: #2a1a06; box-shadow: inset 0 2px #ffe69a, inset 0 -4px var(--oro-oscuro), 0 0 0 4px #0b0907; }
+.aviso button { min-height: 44px; padding: 0 14px; text-decoration: underline; text-underline-offset: 4px; }
 
 dialog { border: 0; padding: 4px; background: none; color: inherit; margin: auto; width: min(340px, calc(100% - 32px)); }
 dialog::backdrop { background: rgb(8 6 5 / .8); }
@@ -97,6 +100,27 @@ textarea::placeholder { color: #8a775d; }
 .boton.destacado { background: var(--oro); color: #2a1a06; box-shadow: inset 0 2px #ffe69a, inset 0 -4px var(--oro-oscuro), 0 0 0 2px #0b0907; }
 .boton.plano { background: none; box-shadow: none; color: var(--suave); min-height: 44px; }
 #detalle { color: var(--suave); }
+
+/* Revisar lo que entendió */
+#revisar { width: min(440px, calc(100% - 20px)); max-height: none; overflow: visible; }
+#revisar .panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 12px; padding: 14px 12px 6px;
+  max-height: calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+#actividades { display: grid; gap: 14px; padding: 2px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+#actividades li { background: #1c1511; padding: 6px 10px 10px; box-shadow: 0 0 0 2px #0b0907; }
+#actividades li.falta { box-shadow: 0 0 0 2px var(--oro); }
+.texto { overflow-wrap: anywhere; }
+.quitar { flex: none; width: 44px; height: 44px; margin-right: -10px; color: var(--suave); }
+.cuales { color: var(--suave); margin-bottom: 8px; }
+.falta .cuales { color: var(--oro); }
+.opciones { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.opciones button { height: 48px; display: grid; place-items: center; background: var(--hueco); box-shadow: inset 0 0 0 2px #3d2e23; }
+.opciones svg { width: 30px; opacity: .4; }
+.opciones [aria-pressed=true] { background: #45332a; box-shadow: inset 0 0 0 3px var(--color); }
+.opciones [aria-pressed=true] svg { opacity: 1; }
+.ajustes { margin-top: 10px; }
+.ajustes button { min-height: 44px; padding: 0 14px; background: #45332a; box-shadow: inset 0 2px #7a5c44, inset 0 -4px #231912, 0 0 0 2px #0b0907; }
+.ajustes b { font-weight: 400; color: var(--oro); }
+.boton.espera { background: #45332a; color: var(--oro); box-shadow: inset 0 2px #7a5c44, inset 0 -4px #231912, 0 0 0 2px #0b0907; }
 
 /* Teléfonos bajitos */
 @media (max-height: 740px) {
