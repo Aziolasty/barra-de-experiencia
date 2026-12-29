@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Barra de Experiencia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="recursos/icono-180.png">
+<link rel="icon" href="recursos/icono-192.png">
+<meta name="apple-mobile-web-app-title" content="Barra XP">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+  <header class="panel">
+    <div class="escudo" id="escudo">
+      <span class="oculto">Nivel general</span>
+      <b id="nivel"></b>
+    </div>
+    <div class="resumen">
+      <div class="linea">
+        <h1>Nivel</h1>
+        <span class="racha"><i id="icono-racha"></i><span id="racha"></span></span>
+      </div>
+      <button class="hoy" id="cambiar-energia">
+        <span class="linea"><span id="meta"></span><span id="xp-hoy"></span></span>
+        <span class="barra grande" id="barra-hoy"><span></span></span>
+      </button>
+      <p id="falta"></p>
+    </div>
+  </header>
+
+  <ul class="panel" id="skills" aria-label="Skills"></ul>
+
+  <section class="panel" aria-labelledby="mes">
+    <div class="linea"><h2 id="mes"></h2><span id="dias-mes"></span></div>
+    <div class="calendario" id="calendario"></div>
+  </section>
+
+  <button class="microfono" id="microfono"><i id="icono-mic"></i><span>Contar lo que hice</span></button>
+  <p class="aviso" id="aviso" role="status">Datos de ejemplo</p>
+</main>
+
+<dialog id="energia" aria-labelledby="pregunta">
+  <form method="dialog" class="panel">
+    <h2 id="pregunta">¿Cómo está tu energía hoy?</h2>
+    <div id="opciones-energia"></div>
+  </form>
+</dialog>
+
+<dialog id="contar" aria-labelledby="titulo-contar">
+  <div class="panel">
+    <h2 id="titulo-contar">¿Qué hiciste?</h2>
+    <p id="estado-voz" role="status"></p>
+    <textarea id="texto" rows="4" lang="es-CL" aria-label="Lo que hiciste" placeholder="Hice 20 sentadillas y llamé a un amigo"></textarea>
+    <button class="boton rojo" id="listo">Listo</button>
+    <button class="boton" id="usar-teclado">Usar el teclado</button>
+    <button class="boton" id="usar-voz" hidden>Probar la voz de nuevo</button>
+    <button class="boton plano" id="cancelar">Cancelar</button>
+    <p id="detalle"></p>
+  </div>
+</dialog>
+
+<script type="module" src="js/pantalla.js"></script>
+</body>
+</html>
