@@ -19,10 +19,11 @@
       <span class="oculto">Nivel general</span>
       <b id="nivel"></b>
     </div>
-    <div class="resumen">
+    <div class="resumen" id="resumen">
       <div class="linea">
         <h1>Nivel</h1>
         <span class="racha"><i id="icono-racha"></i><span id="racha"></span></span>
+        <button class="engranaje" id="abrir-ajustes" aria-label="Ajustes"><i id="icono-ajustes"></i></button>
       </div>
       <button class="hoy" id="cambiar-energia">
         <span class="linea"><span id="meta"></span><span id="xp-hoy"></span></span>
@@ -70,6 +71,31 @@
     <ul id="actividades"></ul>
     <button class="boton rojo" id="guardar"></button>
     <button class="boton plano" id="descartar">Descartar todo</button>
+  </div>
+</dialog>
+
+<dialog id="ajustes" aria-labelledby="titulo-ajustes">
+  <div class="panel">
+    <h2 id="titulo-ajustes">Ajustes</h2>
+    <button class="boton" id="sonido"></button>
+    <div class="linea"><h3>Respaldo</h3><span id="ultimo-respaldo"></span></div>
+    <button class="boton" id="exportar">Exportar respaldo</button>
+    <button class="boton" id="importar">Importar respaldo</button>
+    <input type="file" id="archivo" accept=".json,application/json" hidden>
+    <p id="estado-respaldo" role="status"></p>
+    <button class="boton rojo" id="sumar-respaldo" hidden></button>
+    <button class="boton plano" id="cerrar-ajustes">Cerrar</button>
+  </div>
+</dialog>
+
+<dialog id="celebrar" aria-labelledby="titulo-celebrar">
+  <canvas id="rayos" aria-hidden="true"></canvas>
+  <div class="fiesta">
+    <div class="escudo" id="escudo-celebrar" aria-hidden="true"><b id="nivel-nuevo"></b></div>
+    <h2 id="titulo-celebrar"></h2>
+    <ul id="skills-nuevas" aria-label="Skills que subieron"></ul>
+    <button class="boton rojo" id="seguir">Seguir</button>
+    <button class="boton plano" id="silenciar">Silenciar</button>
   </div>
 </dialog>
 

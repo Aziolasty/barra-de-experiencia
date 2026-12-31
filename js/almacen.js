@@ -1,6 +1,6 @@
 // ALMACÉN. Todo queda guardado solo en este teléfono, en un único paquete de datos.
 const LLAVE = "barra-xp-datos";
-const VACIO = { version: 1, actividades: [], energia: null, aprendido: {} };
+const VACIO = { version: 1, actividades: [], energia: null, aprendido: {}, sonido: true, respaldo: null }; // respaldo: día del último que exportaste
 
 export function cargar() {
   try { return { ...structuredClone(VACIO), ...JSON.parse(localStorage.getItem(LLAVE)) }; }

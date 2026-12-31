@@ -12,7 +12,7 @@ body {
   color: var(--texto); font: 16px/18px "Barra Pixel", ui-monospace, monospace;
   -webkit-text-size-adjust: 100%; -webkit-font-smoothing: none;
 }
-h1, h2 { font: inherit; }
+h1, h2, h3 { font: inherit; }
 i, svg { display: block; }
 [hidden] { display: none !important; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
@@ -38,9 +38,11 @@ header { display: grid; grid-template-columns: 80px 1fr; gap: 14px; align-items:
 .escudo { position: relative; width: 80px; }
 .escudo b { position: absolute; inset: 0 0 6px; display: grid; place-items: center;
   font-weight: 400; font-size: 32px; color: #fff3cf; text-shadow: 0 4px #5e1710; }
-.resumen { display: grid; gap: 6px; }
+.resumen { position: relative; display: grid; gap: 6px; }
 .racha { display: flex; align-items: center; gap: 6px; color: var(--oro); }
 .racha i { width: 24px; }
+.engranaje { position: relative; width: 24px; height: 24px; flex: none; }
+.engranaje::after { content: ""; position: absolute; inset: -14px -12px -6px -8px; } /* agranda la zona que se toca */
 .hoy { display: grid; gap: 4px; text-align: left; min-height: 44px; }
 #falta { color: var(--suave); }
 
@@ -52,7 +54,7 @@ header { display: grid; grid-template-columns: 80px 1fr; gap: 14px; align-items:
 @keyframes brillo { 50% { background: #fff0b0; } }
 
 #skills { display: grid; gap: 8px; }
-#skills li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: center; }
+#skills li { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: center; }
 #skills .linea { margin-bottom: 4px; }
 .nv { color: var(--color); flex: none; }
 
@@ -121,6 +123,33 @@ textarea::placeholder { color: #8a775d; }
 .ajustes button { min-height: 44px; padding: 0 14px; background: #45332a; box-shadow: inset 0 2px #7a5c44, inset 0 -4px #231912, 0 0 0 2px #0b0907; }
 .ajustes b { font-weight: 400; color: var(--oro); }
 .boton.espera { background: #45332a; color: var(--oro); box-shadow: inset 0 2px #7a5c44, inset 0 -4px #231912, 0 0 0 2px #0b0907; }
+
+/* Ajustes */
+#ajustes .panel { display: grid; gap: 14px; }
+#ajustes .linea { margin-top: 6px; }
+#ultimo-respaldo { color: var(--suave); text-align: right; }
+#estado-respaldo { color: var(--oro); }
+#estado-respaldo:empty { display: none; }
+
+/* +XP flotando y destello de skill */
+.flota { position: absolute; right: 72px; top: 8px; z-index: 1; color: #fff3cf; pointer-events: none;
+  text-shadow: 2px 0 #0b0907, -2px 0 #0b0907, 0 2px #0b0907, 0 -2px #0b0907; animation: flotar 1.6s steps(16) both; }
+.resumen .flota { top: auto; bottom: -4px; right: 0; } /* en el espacio libre bajo la barra */
+@keyframes flotar { 0% { transform: translateY(16px); } 70% { opacity: 1; } 100% { transform: translateY(-24px); opacity: 0; } }
+#skills .sube { animation: destello .6s steps(2, jump-none) 3; }
+@keyframes destello { 0%, 100% { background: none; } 50% { background: color-mix(in srgb, var(--color) 45%, transparent); } }
+
+/* Subir de nivel, a pantalla completa */
+#celebrar { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; overflow: hidden; background: var(--fondo); }
+#rayos { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.fiesta { position: relative; min-height: 100%; width: min(300px, calc(100% - 32px)); margin: auto; display: grid; align-content: center; gap: 16px; text-align: center;
+  padding: calc(16px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom)); }
+.fiesta .escudo { width: 160px; margin: auto; animation: aparecer .5s steps(6) both; }
+.fiesta .escudo b { font-size: 64px; inset: 0 0 12px; text-shadow: 0 8px #5e1710; }
+.fiesta h2 { font-size: 32px; line-height: 40px; color: var(--oro); text-shadow: 0 4px #0b0907; }
+.fiesta ul { display: grid; gap: 6px; padding: 0; list-style: none; text-shadow: 2px 0 #0b0907, -2px 0 #0b0907, 0 2px #0b0907, 0 -2px #0b0907; }
+.fiesta .plano { color: var(--texto); text-shadow: 0 2px #0b0907; }
+@keyframes aparecer { from { transform: scale(.2); } 70% { transform: scale(1.15); } to { transform: none; } }
 
 /* Teléfonos bajitos */
 @media (max-height: 740px) {

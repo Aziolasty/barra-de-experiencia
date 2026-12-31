@@ -35,6 +35,10 @@ const DIBUJOS = {
     ".....k......", "....kok.....", "....kook....", "...koook.k..", "..kooookok..", ".kooyoooook.",
     ".kooyyoyook.", "kOoyyyyyooOk", "kOoywwyyoOOk", "kOoywwwyoOOk", ".kOOywyoOOk.", "..kkkkkkkk..",
   ],
+  engranaje: [
+    "....kkkk....", ".kkkkwskkkk.", ".kwwwsssssk.", ".kwsssssssk.", "kkwskkkkssgk", "kwssk..kssgk",
+    "kssgk..ksggk", "kssgkkkkggkk", ".ksssgggggk.", ".kssggggggk.", ".kkkkggkkkk.", "....kkkk....",
+  ],
   microfono: [
     "....kkkk....", "...kwwssk...", "...kwssgk...", "...kwssgk...", "...kwssgk...", ".kkkwssgkkk.",
     ".kgkssggkgk.", ".kgkkggkkgk.", "..kgkkkkgk..", "...kggggk...", "....kggk....", "..kggggggk..",

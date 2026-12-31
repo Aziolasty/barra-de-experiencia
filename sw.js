@@ -1,7 +1,8 @@
 // Permite abrir la app sin internet: pide siempre la versión nueva y, si no hay red, usa la copia guardada.
-const COPIA = "barra-xp-2"; // subir este número al publicar cambios grandes
+const COPIA = "barra-xp-3"; // subir este número al publicar cambios grandes
 const ESPERA = 1500; // milisegundos que espera a la red antes de usar la copia
 const ARCHIVOS = ["./", "css/estilo.css", "js/pantalla.js", "js/reglas.js", "js/iconos.js", "js/almacen.js", "js/entender.js", "js/revisar.js", "js/voz.js",
+  "js/ajustes.js", "js/respaldo.js", "js/sonido.js", "js/celebrar.js",
   "recursos/barra-pixel.ttf", "recursos/piedra.png", "recursos/icono-180.png", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
